@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suivi des Absences Scolaires</title>
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="login-container">
+      <h1>📚 Suivi des Absences Scolaires</h1>
+      <form id="login-form">
+        <div class="form-row">
+          <div style="flex: 1; min-width: 200px">
+            <label for="password">Mot de passe</label>
+            <input
+              type="password"
+              id="password"
+              required
+              autofocus
+              placeholder="Entrez le mot de passe"
+            />
+          </div>
+        </div>
+        <button type="submit">🔐 Se connecter</button>
+        <div id="login-error" style="color: red; margin-top: 8px"></div>
+      </form>
+      <div class="legend" style="margin-top: 24px">
+        <h3>Accès sécurisé pour le personnel enseignant</h3>
+        <ul>
+          <li>Veuillez entrer le mot de passe pour accéder à l'application.</li>
+          <li>Application sécurisée pour la gestion des absences.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" id="app-container" style="display: none">
+      <h1>📚 Suivi des Absences Scolaires</h1>
+      <form id="absence-form">
+        <div class="form-row">
+          <div>
+            <label for="classe">Classe</label>
+            <select id="classe" required></select>
+          </div>
+          <div>
+            <label for="date">Date</label>
+            <input
+              type="date"
+              id="date"
+              required
+              value=""
+              placeholder="Choisir la date"
+            />
+          </div>
+          <div>
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" required />
+          </div>
+          <div>
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="motif">Motif</label>
+            <select id="motif">
+              <option value="M">M - Maladie</option>
+              <option value="RDV">RDV - Rendez-vous médical</option>
+              <option value="F">F - Familial</option>
+              <option value="A">A - Autre</option>
+            </select>
+          </div>
+          <div>
+            <label for="justifie">Justifié</label>
+            <select id="justifie">
+              <option value="O">O - Oui</option>
+              <option value="N">N - Non</option>
+            </select>
+          </div>
+          <div style="flex: 2">
+            <label for="remarques">Remarques</label>
+            <textarea id="remarques" rows="1"></textarea>
+          </div>
+        </div>
+        <button type="submit">Ajouter l'absence</button>
+        <select id="mois-export" style="margin-right: 10px">
+          <option value="">Tous les mois</option>
+          <option value="01">Janvier</option>
+          <option value="02">Février</option>
+          <option value="03">Mars</option>
+          <option value="04">Avril</option>
+          <option value="05">Mai</option>
+          <option value="06">Juin</option>
+          <option value="07">Juillet</option>
+          <option value="08">Août</option>
+          <option value="09">Septembre</option>
+          <option value="10">Octobre</option>
+          <option value="11">Novembre</option>
+          <option value="12">Décembre</option>
+        </select>
+        <button type="button" class="export-btn" id="export-btn">
+          Exporter en Excel
+        </button>
+      </form>
+      <table id="absences-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Classe</th>
+            <th>Motif</th>
+            <th>Justifié</th>
+            <th>Remarques</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="legend">
+        <h3>Légende des codes</h3>
+        <ul>
+          <li><strong>M</strong> - Maladie</li>
+          <li><strong>RDV</strong> - Rendez-vous médical</li>
+          <li><strong>F</strong> - Familial</li>
+          <li><strong>A</strong> - Autre</li>
+          <li><strong>O</strong> - Oui (justifié)</li>
+          <li><strong>N</strong> - Non (non justifié)</li>
+        </ul>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
